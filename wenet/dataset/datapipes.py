@@ -414,7 +414,7 @@ class TarsDataPipe(IterDataPipe):
                                 logging.warning(
                                     'error to parse {}'.format(name))
                             prev_prefix = prefix
-                    if prev_prefix is not None:
+                    if prev_prefix is not None and valid:
                         example['key'] = prev_prefix
                         yield example
             except Exception as ex:
